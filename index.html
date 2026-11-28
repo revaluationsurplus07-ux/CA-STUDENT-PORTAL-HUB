@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICAP Pro Hub – Student Portal</title>
+<style>
+:root{--navy:#101d36;--blue:#1769aa;--teal:#16a6a0;--bg:#f3f6fb;--ink:#17243b;--muted:#68758a;--line:#e3e9f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:650}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:var(--navy);color:white;padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.brand{font-size:20px;font-weight:850;letter-spacing:.2px;padding:0 10px}.brand span{display:block;color:#a9c8e9;font-size:11px;letter-spacing:1.6px;font-weight:650;margin-top:3px}
+.nav{display:grid;gap:6px}.nav button{background:transparent;color:#d4deec;text-align:left;padding:11px 12px;font-weight:550}.nav button.active,.nav button:hover{background:#203653;color:#fff}
+.side-note{margin-top:auto;background:#1b2c48;padding:14px;border-radius:14px;color:#c7d4e5;font-size:12px}
+main{min-width:0}.top{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.top small{color:var(--muted)}.avatar{background:#e6f1fb;color:var(--blue);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:800}
+.content{max-width:1250px;margin:auto;padding:30px 32px 60px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:28px;margin:5px 0 7px}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 3px 12px #15294a08}
+.metric{font-size:28px;font-weight:800;margin:8px 0 2px}.muted{color:var(--muted);font-size:13px}.icon{width:38px;height:38px;border-radius:11px;background:#eaf3fb;color:var(--blue);display:grid;place-items:center;font-size:18px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:18px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.pill{font-size:11px;border-radius:30px;padding:4px 9px;background:#eaf7f5;color:#147c75;font-weight:750}.pill.pending{background:#fff5df;color:#946400}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf1f8;color:var(--navy)}.ghost{background:transparent;color:var(--blue);padding:6px}
+.page{display:none}.page.active{display:block}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;min-height:125px}.tile strong{display:block;margin:9px 0 3px}
+.form-wrap{max-width:520px;margin:35px auto}.field{display:grid;gap:6px;margin:13px 0}.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:11px;background:white;width:100%}
+.notice{padding:13px 15px;border-radius:12px;background:#edf5fc;color:#315b7d;font-size:13px;margin:15px 0}
+.chat-fab{position:fixed;right:25px;bottom:24px;border-radius:50px;background:var(--teal);color:white;padding:14px 19px;box-shadow:0 8px 24px #0d817c44}
+.chatbox{display:none;position:fixed;right:25px;bottom:85px;width:min(350px,calc(100vw - 35px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 45px #10213b25;padding:17px}
+.chatbox.open{display:block}.chatbox input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin-top:10px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:14px;gap:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side-note{display:none}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.top{padding:0 18px}.content{padding:24px 18px}}
+@media(max-width:520px){.grid,.tiles{grid-template-columns:1fr 1fr}.metric{font-size:23px}.content{padding:20px 13px}.top{height:64px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">ICAP PRO HUB<span>STUDENT PORTAL</span></div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+    <button data-page="study">▤ &nbsp; Study Centre</button>
+    <button data-page="attendance">◷ &nbsp; Attendance</button>
+    <button data-page="assignments">▣ &nbsp; Assignments</button>
+    <button data-page="practice">✓ &nbsp; Practice & Tests</button>
+    <button data-page="papers">▧ &nbsp; Past Papers</button>
+    <button data-page="help">♡ &nbsp; Help Centre</button>
+    <button data-page="profile">◎ &nbsp; My Profile</button>
+  </nav>
+  <div class="side-note"><b>Independent learning platform</b><br>ICAP Pro Hub is not an official ICAP portal. Resources are provided subject to usage rights.</div>
+</aside>
+<main>
+<header class="top"><div><b id="topTitle">Student Dashboard</b><br><small>Saturday, 28 November 2026</small></div><div class="row"><span class="muted">Student preview</span><div class="avatar">S</div></div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+ <div class="eyebrow">Your learning space</div><h1>Welcome back, Student 👋</h1><p class="sub">Your CA preparation, resources and academic activity in one place.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">▤</div><div class="metric">3</div><div class="muted">Enrolled subjects</div></div>
+  <div class="card"><div class="icon">◷</div><div class="metric">86%</div><div class="muted">Attendance overview · demo</div></div>
+  <div class="card"><div class="icon">▣</div><div class="metric">2</div><div class="muted">Pending assignments</div></div>
+  <div class="card"><div class="icon">✓</div><div class="metric">12</div><div class="muted">Practice tests completed</div></div>
+ </div>
+ <div class="two">
+  <div class="card"><div class="row"><h2>Continue learning</h2><button class="ghost" onclick="showPage('study')">View all →</button></div>
+   <div class="item row"><div><b>Financial Accounting</b><div class="muted">IAS 16 · Property, Plant and Equipment</div></div><span class="pill">In progress</span></div>
+   <div class="item row"><div><b>Business Law</b><div class="muted">Contract Act · Chapter 4</div></div><span class="pill">Available</span></div>
+   <div class="item row"><div><b>Management Accounting</b><div class="muted">Cost behaviour · Practice</div></div><span class="pill">Available</span></div>
+  </div>
+  <div class="card"><h2>Upcoming activity</h2><div class="item"><b>Assignment submission</b><div class="muted">Financial Accounting · Demo deadline</div></div><div class="item"><b>Chapter practice</b><div class="muted">Business Law · Not started</div></div><div class="notice">This is sample dashboard data. Live attendance, grades and deadlines require an authorized institutional data source.</div></div>
+ </div>
+</section>
+<section class="page" id="study"><div class="eyebrow">Academic resources</div><h1>Study Centre</h1><p class="sub">Explore learning material organized by qualification and subject.</p><div class="notice">Only upload materials you own or are authorized to distribute. Syllabus mappings must be checked against current official guidance.</div><div class="tiles">
+<div class="tile">📘<strong>PRC</strong><span class="muted">Foundation-level resources</span></div><div class="tile">📗<strong>CAF</strong><span class="muted">Subject notes, chapters and practice</span></div><div class="tile">📙<strong>CFAP</strong><span class="muted">Advanced professional resources</span></div><div class="tile">📕<strong>MSA</strong><span class="muted">Strategic assessment preparation</span></div><div class="tile">📝<strong>Revision Library</strong><span class="muted">Summaries and revision sheets</span></div><div class="tile">🔖<strong>Bookmarks</strong><span class="muted">Your saved resources</span></div></div></section>
+<section class="page" id="attendance"><div class="eyebrow">Academic record</div><h1>Attendance</h1><p class="sub">View attendance records shared by an authorized teacher or administrator.</p><div class="card"><h2>Attendance summary</h2><div class="notice">Demo view only. Attendance is not calculated or verified in this prototype.</div><div class="item row"><b>Financial Accounting</b><span>—</span></div><div class="item row"><b>Business Law</b><span>—</span></div><div class="item row"><b>Management Accounting</b><span>—</span></div></div></section>
+<section class="page" id="assignments"><div class="eyebrow">Your coursework</div><h1>Assignments</h1><p class="sub">Track tasks, deadlines and feedback.</p><div class="card"><div class="item row"><div><b>IAS 16 practice questions</b><div class="muted">Financial Accounting · Submission details to be added</div></div><span class="pill pending">Pending</span></div><div class="item row"><div><b>Contract Act case study</b><div class="muted">Business Law · Submission details to be added</div></div><span class="pill pending">Pending</span></div></div></section>
+<section class="page" id="practice"><div class="eyebrow">Test your understanding</div><h1>Practice & Tests</h1><p class="sub">Build a question bank and timed assessments for each subject.</p><div class="tiles"><div class="tile">☑<strong>Chapter MCQs</strong><span class="muted">Topic-wise objective practice</span></div><div class="tile">⏱<strong>Timed quizzes</strong><span class="muted">Practice under time limits</span></div><div class="tile">📊<strong>Mock exams</strong><span class="muted">Full-length exam practice</span></div></div></section>
+<section class="page" id="papers"><div class="eyebrow">Exam preparation</div><h1>Past Papers</h1><p class="sub">A searchable library of permitted examination resources.</p><div class="card"><p><b>Searchable paper library</b></p><input aria-label="Search papers" placeholder="Search by qualification, subject or year" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px"><div class="notice">Paper files and suggested answers will appear here after authorized resources are added.</div></div></section>
+<section class="page" id="help"><div class="eyebrow">We're here to help</div><h1>Help Centre</h1><p class="sub">Find guidance or submit a support request.</p><div class="tiles"><div class="tile">❔<strong>FAQs</strong><span class="muted">Common portal questions</span></div><div class="tile">🎫<strong>Support ticket</strong><span class="muted">Request help from the team</span></div><div class="tile">📣<strong>Announcements</strong><span class="muted">Platform updates</span></div></div></section>
+<section class="page" id="profile"><div class="eyebrow">Account settings</div><h1>My Profile</h1><p class="sub">Your student information will be managed securely in the live portal.</p><div class="card"><div class="field"><label>Full name</label><input value="Student Preview" disabled></div><div class="field"><label>Qualification</label><select><option>Select qualification</option><option>PRC</option><option>CAF</option><option>CFAP</option><option>MSA</option></select></div><div class="notice">Profile editing and identity verification will be enabled after backend authentication is connected.</div></div></section>
+<section class="page" id="register"><div class="form-wrap card"><div class="eyebrow">Join the learning community</div><h1>Student registration</h1><p class="sub">New accounts require administrator approval.</p><form id="regForm"><div class="field"><label>Full name</label><input required placeholder="Your full name"></div><div class="field"><label>Email address</label><input type="email" required placeholder="you@example.com"></div><div class="field"><label>Qualification</label><select required><option value="">Choose level</option><option>PRC</option><option>CAF</option><option>CFAP</option><option>MSA</option></select></div><button class="primary" type="submit">Submit registration request</button></form><div id="regMsg"></div></div></section>
+</div>
+</main></div>
+<button class="chat-fab" onclick="toggleChat()">✦ AI Study Assistant</button>
+<div class="chatbox" id="chat"><div class="row"><b>AI Study Assistant</b><button class="ghost" onclick="toggleChat()">✕</button></div><p class="muted">The AI tutor interface is shown in this prototype. Connect an authenticated AI service before using it for real academic answers.</p><input placeholder="Ask an accounting question…" disabled><button class="primary" style="margin-top:9px;width:100%" disabled>Connect AI to start</button></div>
+<script>
+const titles={dashboard:"Student Dashboard",study:"Study Centre",attendance:"Attendance",assignments:"Assignments",practice:"Practice & Tests",papers:"Past Papers",help:"Help Centre",profile:"My Profile",register:"Registration"};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('topTitle').textContent=titles[id]||id;window.scrollTo(0,0)}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function toggleChat(){document.getElementById('chat').classList.toggle('open')}
+document.getElementById('regForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('regMsg').innerHTML='<div class="notice">Demo only: your registration request is displayed as submitted. In the live portal, it will be stored securely with status “Pending approval”.</div>';e.target.reset()});
+</script>
+</body></html>
